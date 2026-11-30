@@ -17,8 +17,18 @@ baixo risco. Versão sem correção abre com o risco da maior mudança (`MAJOR`,
 `MEDIUM`, `MINOR`) ou com o tipo predominante (`DOC`, `BUILD`, `CLEANUP`,
 `OPTIM`, `REORG`). Cada entrada repete a própria classificação.
 
-<<<<<<< Updated upstream
-=======
+## [1.3.3] — 2026-11-30
+
+MINOR
+
+### Added
+
+- MINOR — Google Analytics volta a acompanhar conteúdos por ID, inclusive no
+  embed em iframe: usa `sp_ga_tag` ou a tag padrão, envia a identificação do
+  espectador e do conteúdo e os eventos de reprodução do player anterior.
+  A coleta pode ser desligada pelo plugin `google-analytics`, fica fora da
+  cópia offline e não interfere no Analytics da página hospedeira.
+
 ## [1.3.2] — 2026-11-27
 
 BUG/MINOR
@@ -44,7 +54,6 @@ BUG/MINOR
   seguido de salto para a borda viva. O evento sai com o motivo
   (`retomada_live`) e a posição da mídia antes da recarga.
 
->>>>>>> Stashed changes
 ## [1.3.1] — 2026-11-25
 
 MINOR
