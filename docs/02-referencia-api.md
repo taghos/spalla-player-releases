@@ -1,5 +1,31 @@
 # Referência da API
 
+## Google Analytics
+
+Na próxima versão, conteúdos carregados por ID voltam a enviar dados ao GA4,
+também no embed em iframe. A propriedade vem de `sp_ga_tag` na configuração
+do conteúdo/conta; se ausente ou vazia, vale `G-E000BMPWSK`. Uma tag inválida
+gera aviso e não é substituída por outra propriedade.
+
+São enviados `spalla_uid` (o valor de `getSessionId()`), `key` (ID do conteúdo)
+e um `page_view` por carga. Os eventos `durationchange`, `fullscreenchange`,
+`stalled`, `ended`, `seeking`, `seeked`, `waiting`, `playing`, `pause` e
+`volumechange` levam também `evento`, `tipo` (`vod`/`live`), `titulo` e
+`currentTime` inteiro em segundos. Ajustar a configuração sem nova carga não
+duplica a visualização.
+
+Não é preciso instalar o SDK na página pai do iframe: o player o carrega no
+próprio documento. A fila `window.spallaDataLayer` fica separada do
+`dataLayer`/`gtag` do site; múltiplos players encaminham os eventos apenas
+para sua propriedade.
+
+Desative com `features: { "google-analytics": false }` no construtor.
+`telemetry` controla a coleta interna da Spalla e é independente. URL direta
+e reprodução da cópia offline não ativam o Analytics. Falhas do SDK ou
+bloqueadores não interrompem o vídeo; a CSP precisa permitir o serviço.
+A integração não apresenta tela de consentimento: o hospedeiro deve
+autorizar a coleta antes de habilitá-la.
+
 ## Vídeos 360 graus
 
 Conteúdos marcados como `sp_video_360` no backend ativam projeção
