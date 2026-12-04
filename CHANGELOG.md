@@ -17,6 +17,19 @@ baixo risco. Versão sem correção abre com o risco da maior mudança (`MAJOR`,
 `MEDIUM`, `MINOR`) ou com o tipo predominante (`DOC`, `BUILD`, `CLEANUP`,
 `OPTIM`, `REORG`). Cada entrada repete a própria classificação.
 
+## [1.3.4] — 2026-12-04
+
+MINOR
+
+### Changed
+
+- MINOR — Em live, o sinal atual do painel de estatísticas passa a vir do
+  `sp_sinal_atual` do backend, entregue na configuração e no status e
+  renovado a cada consulta de status. Antes o painel mostrava o sinal que o
+  player tinha escolhido para carregar, que nem sempre é o sinal no ar; agora
+  a coluna "Atual" mostra exatamente o que o backend informa e `-` quando
+  nenhum sinal está no ar.
+
 ## [1.3.3] — 2026-11-30
 
 MINOR
