@@ -17,6 +17,30 @@ baixo risco. Versão sem correção abre com o risco da maior mudança (`MAJOR`,
 `MEDIUM`, `MINOR`) ou com o tipo predominante (`DOC`, `BUILD`, `CLEANUP`,
 `OPTIM`, `REORG`). Cada entrada repete a própria classificação.
 
+## [1.3.6] — 2026-12-09
+
+BUG/MAJOR
+
+### Fixed
+
+- BUG/MAJOR — Em vídeo com anúncio de cliente (VAST/VMAP), o pré-roll podia
+  começar antes de o espectador dar play. O SDK do IMA inicia o intervalo
+  assim que o player o prepara, sem esperar o comando de início — e era esse
+  comando que segurava o anúncio até o primeiro play do conteúdo. Com
+  `autoplay: false` o anúncio nascia sem gesto: onde o navegador recusa o
+  `play()`, o anúncio piscava e o player ficava com a barra do anúncio — sem
+  linha do tempo, tempo e menu — sobre o vídeo parado, sem o evento `adend`;
+  onde o navegador aceita, o anúncio tocava com som e o vídeo começava sozinho
+  atrás dele. O anúncio volta a esperar o primeiro play do conteúdo, e a barra
+  normal retorna sempre que o intervalo termina, inclusive quando o navegador
+  recusa o anúncio a tocar.
+- BUG/MEDIUM — Com autoplay, se o navegador só aceita tocar mudo e o vídeo tem
+  anúncio de cliente, o anúncio pausava o vídeo antes do primeiro quadro; o
+  player lia essa pausa como recusa do autoplay, devolvia o som, e o vídeo
+  ficava parado ao fim do anúncio até o espectador clicar. O mesmo caso
+  levava para o mudo quem podia ouvir. A pausa feita pelo anúncio não entra
+  mais nessa decisão: o vídeo retoma ao fim do anúncio como tinha começado.
+
 ## [1.3.5] — 2026-12-09
 
 MINOR
