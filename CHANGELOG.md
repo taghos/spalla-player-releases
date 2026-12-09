@@ -17,6 +17,14 @@ baixo risco. Versão sem correção abre com o risco da maior mudança (`MAJOR`,
 `MEDIUM`, `MINOR`) ou com o tipo predominante (`DOC`, `BUILD`, `CLEANUP`,
 `OPTIM`, `REORG`). Cada entrada repete a própria classificação.
 
+## [1.3.5] — 2026-12-09
+
+MINOR
+
+### Changed
+
+- MINOR — Melhorias de performance.
+
 ## [1.3.4] — 2026-12-04
 
 MINOR
