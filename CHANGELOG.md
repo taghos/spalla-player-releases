@@ -17,6 +17,26 @@ baixo risco. Versão sem correção abre com o risco da maior mudança (`MAJOR`,
 `MEDIUM`, `MINOR`) ou com o tipo predominante (`DOC`, `BUILD`, `CLEANUP`,
 `OPTIM`, `REORG`). Cada entrada repete a própria classificação.
 
+## [1.3.7] — 2026-12-10
+
+BUG/MAJOR
+
+### Fixed
+
+- BUG/MAJOR — Ao vivo, a reprodução podia congelar para sempre com o player
+  dizendo "tocando" quando a transmissão corria à frente do relógio: o
+  pedido de um segmento ficava retido na fila esperando a entrega entre
+  espectadores e, podado o segmento da playlist, o pedido não era mais
+  retomado nem cancelado — nem erro, nem tempo limite; a imagem parava até o
+  espectador recarregar. Dois consertos: o pedido retido é solto na hora em
+  que a playlist poda o segmento dele e a busca segue pela CDN, que costuma
+  conservar o acervo além da playlist; e o vigia de inanição, que já
+  recuperava reprodução parada sem erro sob demanda, agora atua também ao
+  vivo, pela mesma retomada e escada — recarrega o stream sem refazer a
+  carga nem perder a sessão. Medido numa live simulada adiantada: sem o
+  conserto a imagem parava aos três minutos e não voltava; com ele, nenhum
+  congelamento em sete minutos de acompanhamento.
+
 ## [1.3.6] — 2026-12-09
 
 BUG/MAJOR
