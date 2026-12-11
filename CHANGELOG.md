@@ -17,6 +17,35 @@ baixo risco. Versão sem correção abre com o risco da maior mudança (`MAJOR`,
 `MEDIUM`, `MINOR`) ou com o tipo predominante (`DOC`, `BUILD`, `CLEANUP`,
 `OPTIM`, `REORG`). Cada entrada repete a própria classificação.
 
+## [1.3.8] — 2026-12-11
+
+BUG/MAJOR
+
+### Fixed
+
+- BUG/MAJOR — Ao vivo, a queda da transmissão seguida de reinício na origem
+  (queda dos sinais, sessão encerrada e aberta de novo com numeração nova)
+  deixava o vídeo parado para sempre: a falha do download era de um tipo que o
+  player ignora de propósito e o vídeo ficava preso em busca, exatamente o
+  estado em que a vigia de inanição zerava a própria contagem e nunca mais
+  agia — só recarregar a página resolvia. Em live a vigia agora segue contando
+  com o vídeo em busca e age a cada ~10 segundos enquanto ele estiver parado,
+  sem teto de episódio; depois de um minuto de tentativas sem sucesso, recarrega
+  o manifesto pelo mesmo caminho da retomada de live. Em VOD nada muda: a
+  calma do espectador na busca e o teto de ações do episódio teimoso continuam
+  valendo. Reproduzido numa live simulada que some por 56s e volta: sem o
+  conserto a imagem ficava parada até o fim; com ele, a reprodução volta
+  sozinha logo depois da transmissão retornar.
+
+### Changed
+
+- MINOR — Ao vivo, a volta depois de uma queda de transmissão ficou mais
+  rápida: o estado dos sinais que o poll de status já traz antecipa a
+  tentativa de recuperação para o instante em que o sinal volta no backend —
+  o prazo do poll (5s) mais a carga, em vez de esperar o próximo ciclo da
+  vigia (~10s) ou o recuo da escada de recuperação (~30s), que somavam dezenas
+  de segundos entre o encoder religar e a imagem voltar.
+
 ## [1.3.7] — 2026-12-10
 
 BUG/MAJOR
