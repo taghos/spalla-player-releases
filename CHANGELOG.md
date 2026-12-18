@@ -17,6 +17,25 @@ baixo risco. Versão sem correção abre com o risco da maior mudança (`MAJOR`,
 `MEDIUM`, `MINOR`) ou com o tipo predominante (`DOC`, `BUILD`, `CLEANUP`,
 `OPTIM`, `REORG`). Cada entrada repete a própria classificação.
 
+## [1.3.9] — 2026-12-18
+
+BUG/MAJOR
+
+### Fixed
+
+- BUG/MAJOR — Em TVs antigas (Chromium anterior ao 76, como Tizen 5 e webOS
+  4/5), o embed ficava em tela preta: o pré-carregamento dos SDKs de anúncios,
+  feito no construtor de toda TV, usava `Promise.allSettled`, que não existe
+  nesse Chromium — o `TypeError` matava o script antes de qualquer interface e
+  sem emitir evento nenhum. Assentamento próprio equivalente no lugar.
+- BUG/MAJOR — Nas mesmas TVs, com a entrega entre espectadores ligada por
+  flag, o player montava mas o vídeo não começava nunca: o modo alternativo
+  de busca sobrescreve o atendimento de `http`/`https` da página inteira e
+  devolve os segmentos comuns ao caminho que precisa de `AbortController`
+  (Chromium 66) — sem a API, cada segmento pendurava em silêncio, com capa,
+  controles e nenhum erro. Nessas motorizações o modo fica de fora e a
+  reprodução segue por HTTP.
+
 ## [1.3.8] — 2026-12-11
 
 BUG/MAJOR
